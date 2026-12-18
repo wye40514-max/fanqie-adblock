@@ -1,0 +1,33 @@
+#!name=番茄小说去广告
+#!desc=拦截穿山甲广告 SDK、广告素材与埋点域名。无需 MITM，不解密任何流量。
+#!author=Patricia
+#!homepage=https://github.com/wye40514-max/fanqie-adblock
+
+[Rule]
+# 穿山甲 Pangle 广告 SDK（番茄开屏 / 插屏 / 激励视频广告的主要来源）
+# 一条关键词覆盖 pangolin-sdk-toutiao{,-b,1..5}.com、pangolin-dsp-toutiao{,-b}.com 及 api-access / log-api 等子域
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+
+# 广告素材签名域（p3 / p6 / p9-ad-sign.byteimg.com）
+DOMAIN-KEYWORD,ad-sign.byteimg,REJECT
+
+# 字节广告 API 子域（只拦带 ads 前缀的，不碰 zijieapi 主域）
+DOMAIN-REGEX,^ads[0-9]+-normal\.zijieapi\.com$,REJECT
+
+# 番茄视频广告投放域（如听书 / 视频播放异常，删掉这一条）
+DOMAIN-REGEX,^[a-z0-9-]*novelapp\.ixigua\.com$,REJECT
+
+# 广告落地页跳转
+DOMAIN,zlink.ugsdk.cn,REJECT
+
+# 埋点上报（不需要可以整段删掉，不影响去广告效果）
+DOMAIN,i.snssdk.com,REJECT
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is.snssdk.com,REJECT
+DOMAIN,is-lq.snssdk.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+DOMAIN,applog.fqnovel.com,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
