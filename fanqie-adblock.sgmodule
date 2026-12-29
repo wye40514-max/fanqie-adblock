@@ -1,5 +1,5 @@
 #!name=番茄小说去广告
-#!desc=拦截穿山甲广告 SDK、广告素材与埋点域名。无需 MITM，不解密任何流量。
+#!desc=拦截穿山甲广告 SDK、广告素材与埋点域名。无需 MITM，不解密任何流量。v2 补漏章末广告变体域名。
 #!author=Patricia
 #!homepage=https://github.com/wye40514-max/fanqie-adblock
 
@@ -13,11 +13,25 @@ DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
 # 广告素材签名域（p3 / p6 / p9-ad-sign.byteimg.com）
 DOMAIN-KEYWORD,ad-sign.byteimg,REJECT
 
-# 字节广告 API 子域（只拦带 ads 前缀的，不碰 zijieapi 主域）
-DOMAIN-REGEX,^ads[0-9]+-normal\.zijieapi\.com$,REJECT
+# 字节广告 API 子域（v2：覆盖 ads/polaris + -normal 及 -normal-lq 等后缀变体，章末广告主要漏在这里）
+# 只拦 ads/polaris 前缀，不碰 zijieapi 主域与 imapi 等业务子域
+DOMAIN-REGEX,^(ads|polaris)[0-9]+-normal(-[a-z]+)?\.zijieapi\.com$,REJECT
 
-# 番茄视频广告投放域（如听书 / 视频播放异常，删掉这一条）
+# 番茄视频广告投放域（如听书 / 视频播放异常，删掉这两条）
 DOMAIN-REGEX,^[a-z0-9-]*novelapp\.ixigua\.com$,REJECT
+DOMAIN-SUFFIX,fqnovelvod.com,REJECT
+
+# 字节广告相关新域（v2 新增）
+DOMAIN-SUFFIX,byteorge.com,REJECT
+DOMAIN-SUFFIX,bytegoofy.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,gurd.snssdk.com,REJECT
+DOMAIN-REGEX,^tnc3-[a-z0-9]+\.snssdk\.com$,REJECT
+
+# 第三方广告联盟（腾讯优量汇 / 拼多多，番茄聚合广告会走）
+DOMAIN,api.iegadp.qq.com,REJECT
+DOMAIN,adim.pinduoduo.com,REJECT
 
 # 广告落地页跳转
 DOMAIN,zlink.ugsdk.cn,REJECT
